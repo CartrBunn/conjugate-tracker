@@ -35,12 +35,17 @@
             "pct": 50,
             "note": "Explode off the box."
           },
-          "gpp": [
+          "aux": [
             {
               "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "rx": "3 x 3"
             },
+            {
+              "name": "Broad Jump",
+              "rx": "3 x 3"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -86,12 +91,17 @@
             "pct": null,
             "note": "Stop when bar speed drops."
           },
-          "gpp": [
+          "aux": [
             {
-              "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "name": "Med Ball Slam",
+              "rx": "3 x 5"
             },
+            {
+              "name": "Med Ball Chest Pass",
+              "rx": "3 x 5"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -137,12 +147,17 @@
             "pct": 50,
             "note": "Fast pull from the floor."
           },
-          "gpp": [
+          "aux": [
             {
               "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "rx": "3 x 3"
             },
+            {
+              "name": "Broad Jump",
+              "rx": "3 x 3"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -188,12 +203,17 @@
             "pct": 50,
             "note": "Fast off the chest."
           },
-          "gpp": [
+          "aux": [
             {
-              "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "name": "Med Ball Slam",
+              "rx": "3 x 5"
             },
+            {
+              "name": "Med Ball Chest Pass",
+              "rx": "3 x 5"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -247,12 +267,17 @@
             "pct": 55,
             "note": "Fast off the chest."
           },
-          "gpp": [
+          "aux": [
             {
-              "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "name": "Med Ball Slam",
+              "rx": "3 x 5"
             },
+            {
+              "name": "Med Ball Chest Pass",
+              "rx": "3 x 5"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -298,12 +323,17 @@
             "pct": 55,
             "note": "Fast pull from the floor."
           },
-          "gpp": [
+          "aux": [
             {
               "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "rx": "3 x 3"
             },
+            {
+              "name": "Broad Jump",
+              "rx": "3 x 3"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -349,12 +379,17 @@
             "pct": null,
             "note": "Stop when bar speed drops."
           },
-          "gpp": [
+          "aux": [
             {
               "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "rx": "3 x 3"
             },
+            {
+              "name": "Broad Jump",
+              "rx": "3 x 3"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -400,12 +435,17 @@
             "pct": 55,
             "note": "Fast off the chest."
           },
-          "gpp": [
+          "aux": [
             {
-              "name": "Box Jump",
-              "rx": "x5",
-              "cat": "Power"
+              "name": "Med Ball Slam",
+              "rx": "3 x 5"
             },
+            {
+              "name": "Med Ball Chest Pass",
+              "rx": "3 x 5"
+            }
+          ],
+          "gpp": [
             {
               "name": "Back Extension",
               "rx": "x12",
@@ -432,8 +472,11 @@
     "Bench Press": "https://www.youtube.com/results?search_query=Bench+Press+exercise+demo",
     "Box Jump": "https://www.youtube.com/results?search_query=Box+Jump+exercise+demo",
     "Box Squat": "https://www.youtube.com/results?search_query=Box+Squat+exercise+demo",
+    "Broad Jump": "https://www.youtube.com/results?search_query=Broad+Jump+exercise+demo",
     "Glute Bridge": "https://www.youtube.com/results?search_query=Glute+Bridge+exercise+demo",
     "Goblet Squat": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise+demo",
+    "Med Ball Chest Pass": "https://www.youtube.com/results?search_query=Med+Ball+Chest+Pass+exercise+demo",
+    "Med Ball Slam": "https://www.youtube.com/results?search_query=Med+Ball+Slam+exercise+demo",
     "Pogo Hops": "https://www.youtube.com/results?search_query=Pogo+Hops+exercise+demo",
     "Skater Bounds": "https://www.youtube.com/results?search_query=Skater+Bounds+exercise+demo",
     "Speed Bench Press": "https://www.youtube.com/results?search_query=Speed+Bench+Press+exercise+demo",

@@ -24,6 +24,15 @@ describe("draft", () => {
     expect(fromDraft(toDraft(file))).toEqual(file);
   });
 
+  it("keeps programs saved without auxiliary work unchanged", () => {
+    const old = { ...file, weeks: file.weeks.map((w) => ({ ...w, days: w.days.map(({ aux: _aux, ...d }) => d) })) };
+    expect(fromDraft(toDraft(old)).weeks).toEqual(old.weeks);
+  });
+
+  it("keeps videos for auxiliary moves", () => {
+    expect(fromDraft(toDraft(file)).videos["Med Ball Slam"]).toBeDefined();
+  });
+
   it("drops videos for moves no longer in the program", () => {
     const d = toDraft(file);
     d.videos["Not In Program"] = "https://x";

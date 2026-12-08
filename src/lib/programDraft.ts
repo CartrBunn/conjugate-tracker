@@ -2,6 +2,7 @@
 // fields while editing and folded back into the stored "rx" text on save.
 import {
   dayOn,
+  namesOnDay,
   type Day,
   type DayName,
   type DayType,
@@ -34,6 +35,7 @@ export interface DraftDay {
   type: DayType;
   circuit: DraftMove[];
   main: DraftMain;
+  aux: DraftMove[];
   gpp: DraftMove[];
 }
 export interface DraftWeek {
@@ -85,6 +87,7 @@ export function blankDay(week: DraftWeek): DraftDay | null {
     type,
     circuit: [],
     main: { name: "", sets: "", reps: "", key: DEFAULT_KEY[type], pct: "", note: "" },
+    aux: [],
     gpp: [],
   };
 }
@@ -103,6 +106,7 @@ export function copyWeek(w: DraftWeek): DraftWeek {
       id: uid(),
       main: { ...d.main },
       circuit: d.circuit.map((m) => ({ ...m, id: uid() })),
+      aux: d.aux.map((m) => ({ ...m, id: uid() })),
       gpp: d.gpp.map((m) => ({ ...m, id: uid() })),
     })),
   };
@@ -131,6 +135,7 @@ export function toDraft(p: ProgramFile): Draft {
           day: d.day,
           type: d.type,
           circuit: d.circuit.map(moveToDraft),
+          aux: (d.aux ?? []).map(moveToDraft),
           gpp: d.gpp.map(moveToDraft),
           main: {
             name: d.main.name,
@@ -161,7 +166,7 @@ export function draftErrors(d: Draft): string[] {
       seen.add(day.day);
       if (!day.main.name.trim()) out.push(`${dat}: main lift needs a name.`);
       if (day.main.pct.trim() !== "" && isNaN(Number(day.main.pct))) out.push(`${dat}: main lift % must be a number or blank.`);
-      [...day.circuit, ...day.gpp].forEach((m, i) => {
+      [...day.circuit, ...day.aux, ...day.gpp].forEach((m, i) => {
         if (!m.name.trim()) out.push(`${dat}: exercise ${i + 1} needs a name.`);
       });
     });
@@ -192,11 +197,13 @@ export function fromDraft(d: Draft): ProgramFile {
             pct: day.main.pct.trim() === "" ? null : Number(day.main.pct),
             note: day.main.note.trim(),
           },
+          // Left out when empty, so days saved before auxiliary work existed compare equal.
+          ...(day.aux.length ? { aux: day.aux.map(moveOut) } : {}),
           gpp: day.gpp.map((m) => ({ ...moveOut(m), cat: m.cat.trim() })),
         }),
       ),
   }));
-  const names = new Set(weeks.flatMap((w) => w.days.flatMap((day) => [day.main.name, ...day.circuit.map((m) => m.name), ...day.gpp.map((m) => m.name)])));
+  const names = new Set(weeks.flatMap((w) => w.days.flatMap((day) => [...namesOnDay(day)])));
   // Keep only videos for moves still in the program, and drop blanks.
   const videos = Object.fromEntries(Object.entries(d.videos).filter(([k, v]) => names.has(k) && v.trim()).map(([k, v]) => [k, v.trim()]));
   return { name: d.name.trim(), weeks, videos };

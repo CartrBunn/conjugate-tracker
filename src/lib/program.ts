@@ -23,6 +23,8 @@ export interface Day {
   type: DayType;
   circuit: Move[];
   main: MainLift;
+  /** Auxiliary work done right after the main lift (box jumps, med ball slams…). Optional: older programs have none. */
+  aux?: Move[];
   gpp: GppMove[];
 }
 export interface Week {
@@ -154,9 +156,9 @@ export function speedWeight(trainingMax: number, pct: number): number {
   return round5((trainingMax * pct) / 100);
 }
 
-/** Every exercise name that appears on a day (main lift, circuit, GPP). */
+/** Every exercise name that appears on a day (main lift, circuit, auxiliary, GPP). */
 export function namesOnDay(day: Day): Set<string> {
-  return new Set([day.main.name, ...day.circuit.map((m) => m.name), ...day.gpp.map((m) => m.name)]);
+  return new Set([day.main.name, ...day.circuit.map((m) => m.name), ...(day.aux ?? []).map((m) => m.name), ...day.gpp.map((m) => m.name)]);
 }
 
 // Join codes: stored as 8 chars, shown as XXXX-XXXX.
@@ -212,6 +214,7 @@ export function parseProgram(raw: unknown): ProgramFile {
       if (!isStr(m.key) || !FAMILIES.has(m.key)) throw new Error(`${dat}: main "key" must be squat, bench or deadlift`);
       if (m.pct !== null && m.pct !== undefined && typeof m.pct !== "number") throw new Error(`${dat}: main "pct" must be a number or null`);
       checkMoves(d.circuit, `${dat} circuit`);
+      if (d.aux !== undefined) checkMoves(d.aux, `${dat} aux`);
       checkMoves(d.gpp, `${dat} gpp`, true);
     });
   });

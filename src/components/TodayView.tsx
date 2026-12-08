@@ -16,7 +16,7 @@ import {
 import { supabase } from "../lib/supabase";
 
 // The day's workout as the athlete sees it. Spec: docs/plans/conjugate-tracker-app.md → "Athlete app".
-// Layout: circuit → main lift → results → GPP. Used by /me and the coach's athlete page;
+// Layout: circuit → main lift → auxiliary → results → GPP. Used by /me and the coach's athlete page;
 // with `coach` set, results still save but there's no "raise your max" prompt.
 // With no `athleteId` it's the group workout screen: no bar weight or results, just the session.
 
@@ -210,6 +210,27 @@ export default function TodayView({
               )}
             </div>
           </section>
+
+          {day.aux && day.aux.length > 0 && (
+            <section className="sess">
+              <div className="sechead">
+                <h3>Auxiliary</h3>
+                <span>after the main lift</span>
+              </div>
+              <ol className="moves">
+                {day.aux.map((a, i) => (
+                  <li key={a.name + i} className="mv">
+                    <span className="num">{i + 1}</span>
+                    <div>
+                      <div className="name">{a.name}</div>
+                      <div className="rx">{a.rx}</div>
+                    </div>
+                    <Watch url={videos[a.name]} name={a.name} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {athleteId && columns.length > 0 && (
             <section className="sess">

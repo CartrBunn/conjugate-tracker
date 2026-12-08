@@ -4,6 +4,7 @@ import NumberCell from "../components/NumberCell";
 import {
   DAY_TYPE_LABEL,
   localToday,
+  namesOnDay,
   programDays,
   shortDate,
   type ExerciseFamily,
@@ -91,7 +92,7 @@ export default function CyclePage() {
   const appearances = useMemo(() => {
     const n = new Map<string, number>();
     for (const { day } of days) {
-      for (const name of new Set([day.main.name, ...day.circuit.map((m) => m.name), ...day.gpp.map((m) => m.name)]))
+      for (const name of namesOnDay(day))
         n.set(name, (n.get(name) ?? 0) + 1);
     }
     return n;

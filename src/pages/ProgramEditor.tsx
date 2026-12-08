@@ -105,7 +105,7 @@ export default function ProgramEditor() {
   const lastLockedWeek = useMemo(() => Math.max(0, ...[...locked].map((k) => Number(k.split(":")[0]))), [locked]);
   const names = useMemo(() => {
     const s = new Set(known);
-    draft?.weeks.forEach((w) => w.days.forEach((d) => [d.main, ...d.circuit, ...d.gpp].forEach((m) => m.name.trim() && s.add(m.name.trim()))));
+    draft?.weeks.forEach((w) => w.days.forEach((d) => [d.main, ...d.circuit, ...d.aux, ...d.gpp].forEach((m) => m.name.trim() && s.add(m.name.trim()))));
     return [...s].sort();
   }, [known, draft]);
   const cats = useMemo(() => {
@@ -438,6 +438,15 @@ function DayEditor(props: {
         </div>
 
         <MoveList
+          title="Auxiliary"
+          hint="Done right after the main lift, e.g. box jumps or med ball slams."
+          moves={day.aux}
+          videos={props.videos}
+          setVideo={setVideo}
+          edit={(fn) => edit((x) => fn(x.aux))}
+        />
+
+        <MoveList
           title="GPP / accessories"
           withCat
           moves={day.gpp}
@@ -452,6 +461,7 @@ function DayEditor(props: {
 
 function MoveList(props: {
   title: string;
+  hint?: string;
   withCat?: boolean;
   moves: DraftMove[];
   videos: Record<string, string>;
@@ -462,6 +472,7 @@ function MoveList(props: {
   return (
     <div className="sub">
       <div className="sub-title">{props.title}</div>
+      {props.hint && <p className="small muted" style={{ margin: 0 }}>{props.hint}</p>}
       {moves.length === 0 && <p className="small muted" style={{ margin: 0 }}>None.</p>}
       {moves.map((m, i) => (
         <div key={m.id} className="mvrow">

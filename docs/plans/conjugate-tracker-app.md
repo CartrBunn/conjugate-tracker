@@ -26,7 +26,7 @@ therefore de-identified. (Decided 2026-11-10; replaces "first name + last initia
 - Each week has 4 training **days**: Mon, Tue, Thu, Fri. Each day has a **type**:
   - `DL` dynamic-effort lower, `DU` dynamic-effort upper: speed work at a % of training max.
   - `ML` max-effort lower, `MU` max-effort upper: work up to a heavy single (`5–7 x 1`).
-- Every day runs in order: **circuit** (4 plyo moves, 30 s each) → **main lift** → **GPP**
+- Every day runs in order: **circuit** (4 plyo moves, 30 s each) → **main lift** → **auxiliary** (optional, e.g. box jumps, med ball slams) → **GPP**
   (5 accessory moves, each with a category such as `Power`, `Post. Chain`, `Push/Tri`).
 - The main lift has a **family** key: `squat`, `bench` or `deadlift`. On DE days `pct` is a
   number (45–60) and bar weight = training max × pct. On ME days `pct` is `null`.
@@ -127,6 +127,7 @@ interface Day {
   type: DayType;
   circuit: Move[];                    // 4 items
   main: { name: string; rx: string; key: Family; pct: number | null; note: string };
+  aux?: Move[];                       // optional; done right after the main lift
   gpp: GppMove[];                     // 5 items
 }
 interface Week { week: number; block: string; max: "Upper" | "Lower"; pct: number; days: Day[] }
